@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn Ad Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3f2ef;
+      font-family: 'Source Sans 3', sans-serif;
+    }
+
+    /* Card shell — 1080×1080 */
+    .card {
+      width: 1080px;
+      height: 1080px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Main container: left column + right content area */
+    .content-row {
+      display: flex;
+      width: 100%;
+      height: 956px; /* 200px + (756px - 200px) */
+    }
+
+    /* ── Left column (stacked top-left and mid-left) ── */
+    .left-column {
+      width: calc(70px);
+      display: flex;
+      flex-direction: column;
+    }
+    .left-column__top {
+      height: 508px;
+      background-color: hsl(0 0% 95%);
+    }
+    .left-column__mid {
+      flex: 1;
+      background-color: hsl(0, 0%, 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 22px 20px 18px;
+    }
+
+    /* ── Right content area (merged top-right and mid-right) ── */
+    .right-content {
+      width: calc(1010px);
+      background-color: hsl(0 0% 95%);
+      display: flex;
+      flex-direction: column;
+      padding: 60px 40px 40px;
+    }
+    .right-content__top {
+      flex-shrink: 0;
+    }
+    .right-content__mid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    /* ── Section 3: bottom — 4/17 height ── */
+    .section--bot {
+      height: calc(254px);
+      display: flex;
+    }
+    .section--bot .col-left {
+      width: calc(70px);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      background-color: hsl(0, 0%, 95%);
+    }
+    .section--bot .col-right {
+      width: calc(1010px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      background-color: hsl(0, 0%, 95%);
+    }
+
+    /* Text styles */
+    .card__headline {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 60px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: hsl(0 0% 20.5%);
+      margin-bottom: 8px;
+    }
+    .card__body {
+      font-size: 40px;
+      font-weight: 400;
+      color: hsl(0 0% 45%);
+    }
+
+    /* Markdown rendered content styling */
+    .card__body .md-para {
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .card__body .md-li {
+      margin-bottom: 12px;
+      margin-left: 36px;
+    }
+    .card__body ul, .card__body ol {
+      margin-bottom: 24px;
+    }
+    .card__body strong {
+      color: hsl(0 0% 25%);
+    }
+
+    /* CTA button */
+    .card__cta {
+      display: inline-block;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 34px;
+      font-weight: 700;
+      background-color: hsl(36, 100%, 58%);
+      color: hsl(0 0% 20.5%);
+      white-space: nowrap;
+    }
+
+    /* Brand logo */
+    .card__logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 900;
+      font-size: 50px;
+      letter-spacing: -0.02em;
+    }
+    .card__logo-icon {
+      width: 70px;
+      height: 70px;
+      flex-shrink: 0;
+    }
+    .card__logo-text {
+      color: hsl(0 0% 20.5%);
+    }
+    .card__logo-text-accent {
+      color: hsl(36, 100%, 58%); /* amber brand color */
+    }
+
+    /* Footer col-right: center + space items */
+    .section--bot .col-right {
+      justify-content: space-between;
+      padding: 0 110px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- Main content area: left column + right content merged -->
+    <div class="content-row">
+      
+      <!-- Left column: stacked top and mid left sections -->
+      <div class="left-column">
+        <div class="left-column__top"></div>
+        <div class="left-column__mid"></div>
+      </div>
+
+      <!-- Right content: merged top-right and mid-right -->
+      <div class="right-content">
+        <div class="right-content__top">
+          <div class="card__headline">Why Your Discovery Falls Flat</div>
+        </div>
+        <div class="right-content__mid">
+          <div class="card__body">BANT and MEDDPICC are baselines, not playbooks.<br><br>They confirm budget, authority, timeline, and need. But they miss the real question: What actually drives this decision?<br><br>You're collecting information. You're not uncovering leverage.<br><br>The gap: Prospects know their stated needs. They may not know their actual constraints.<br><br>Discovery Agent shifts you from confirming to diagnosing—asking questions that surface what they haven't told you yet.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Section 3: footer row — 4/17 height -->
+    <div class="section--bot">
+      <div class="col-left"></div>
+      <div class="col-right">
+        <span class="card__cta">Try it out now</span>
+        <div class="card__logo">
+          <svg class="card__logo-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NegoAgent Logo">
+            <defs>
+              <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="hsl(36, 100%, 58%)" />
+                <stop offset="100%" stop-color="hsl(36, 100%, 58%)" />
+              </linearGradient>
+              <linearGradient id="dark-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#252525" />
+                <stop offset="100%" stop-color="#454545" />
+              </linearGradient>
+            </defs>
+            <g transform="translate(32, 32) rotate(90) scale(1.4)">
+              <path d="M -16,4 L -8,-4 L 0,4 L 8,-4 L 16,4 L 0,20 Z" fill="url(#dark-grad)" />
+              <path d="M 0,-20 L 16,-4 L 8,4 L 0,-4 L -8,4 L -16,-4 Z" fill="url(#gold-grad)" opacity="0.95" />
+            </g>
+          </svg>
+          <span class="card__logo-text">Nego<span class="card__logo-text-accent">Agent</span></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

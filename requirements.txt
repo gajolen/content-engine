@@ -1,0 +1,4 @@
+fpdf2
+Pillow
+playwright
+PyPDF2

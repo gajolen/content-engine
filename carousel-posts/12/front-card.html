@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn Ad Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3f2ef;
+      font-family: 'Source Sans 3', sans-serif;
+    }
+
+    /* Card shell — 1080×1080 */
+    .card {
+      width: 1080px;
+      height: 1080px;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Each row is a flex section */
+    .section {
+      display: flex;
+      width: 100%;
+    }
+
+    /* ── Section 1: top ── */
+    .section--top {
+      height: calc(508px);
+    }
+    .section--top .col-left {
+      width: calc(70px); 
+      background-color: hsl(0 0% 95%);
+    }
+    .section--top .col-right {
+      width: calc(1010px);
+      background-color: #FFFFFF;
+    }
+
+    /* ── Section 2: mid — 5/17 height ── */
+    .section--mid {
+      height: calc(318px);
+    }
+    .section--mid .col-left {
+      width: calc(70px);
+      padding: 22px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background-color: hsl(0, 0%, 60%);
+    }
+    .section--mid .col-right {
+      width: calc(1010px);
+      background-color: hsl(0, 0%, 95%);
+      padding: 40px 40px 40px;
+    }
+
+    /* ── Section 3: bottom — 4/17 height ── */
+    .section--bot {
+      height: calc(254px);
+      }
+    .section--bot .col-left {
+      width: calc(70px);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      background-color: hsl(0, 0%, 95%);
+
+    }
+    .section--bot .col-right {
+      width: calc(1010px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      background-color: hsl(0, 0%, 95%);
+
+    }
+
+    /* Text styles */
+    .card__headline {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 60px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: hsl(0 0% 20.5%);
+      margin-bottom: 8px;
+    }
+    .card__subline {
+      font-size: 40px;
+      font-weight: 400;
+      color: hsl(0 0% 45%);
+    }
+
+    /* CTA button */
+    .card__cta {
+      display: inline-block;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 34px;
+      font-weight: 700;
+      background-color: hsl(36, 100%, 58%);
+      color: hsl(0 0% 20.5%);
+      white-space: nowrap;
+    }
+
+    /* Brand logo */
+    .card__logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 900;
+      font-size: 50px;
+      letter-spacing: -0.02em;
+    }
+    .card__logo-icon {
+      width: 70px;
+      height: 70px;
+      flex-shrink: 0;
+    }
+    .card__logo-text {
+      color: hsl(0 0% 20.5%);
+    }
+    .card__logo-text-accent {
+      color: hsl(36, 100%, 58%); /* amber brand color */
+    }
+
+    /* Footer col-right: center + space items */
+    .section--bot .col-right {
+      justify-content: space-between;
+      padding: 0 110px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- Section 1: top row — 8/17 height, col-left 1/17, col-right 16/17 -->
+    <div class="section section--top">
+      <div class="col-left"></div>
+      <div class="col-right">
+        <img src="card-image.png" alt="Carousel front card image" style="width: 100%; height: 100%; object-fit: cover;" />
+      </div>
+    </div>
+
+    <!-- Section 2: headline row — 5/17 height, col-left 1/17, col-right 16/17 -->
+    <div class="section section--mid">
+      <div class="col-left"></div>
+      <div class="col-right">
+        <div class="card__headline">The 10-Minute Pre-Negotiation Ritual</div>
+        <div class="card__subline">Stop winging live deals. Spend 10 minutes before every call mapping your actual leverage.</div>
+      </div>
+    </div>
+
+    <!-- Section 3: footer row — 4/17 height, col-left 1/17, col-right 16/17 -->
+    <div class="section section--bot">
+      <div class="col-left">
+      </div>
+      <div class="col-right">
+        <span class="card__cta">Try it out now</span>
+        <div class="card__logo">
+          <svg class="card__logo-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NegoAgent Logo">
+            <defs>
+              <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="hsl(36, 100%, 58%)" />
+                <stop offset="100%" stop-color="hsl(36, 100%, 58%)" />
+              </linearGradient>
+              <linearGradient id="dark-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#252525" />
+                <stop offset="100%" stop-color="#454545" />
+              </linearGradient>
+            </defs>
+            <g transform="translate(32, 32) rotate(90) scale(1.4)">
+              <path d="M -16,4 L -8,-4 L 0,4 L 8,-4 L 16,4 L 0,20 Z" fill="url(#dark-grad)" />
+              <path d="M 0,-20 L 16,-4 L 8,4 L 0,-4 L -8,4 L -16,-4 Z" fill="url(#gold-grad)" opacity="0.95" />
+            </g>
+          </svg>
+          <span class="card__logo-text">Nego<span class="card__logo-text-accent">Agent</span></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
